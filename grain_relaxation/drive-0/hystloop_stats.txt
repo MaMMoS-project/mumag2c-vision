@@ -1,0 +1,3 @@
+Memory before escript2jax: 423.9765625 MB.
+Memory after  escript2jax: 674.51171875 MB.
+Memory after garbage collection: 674.51171875 MB.
