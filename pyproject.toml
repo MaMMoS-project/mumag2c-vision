@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mumag2c"
+version = "0.1.0"
+description = "Vision Adapter for mumag-matrixfree2"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    {name = "Martin Lang"},
+]
+
+dependencies = [
+    "pyvista[jupyter]",
+    "mammos-entity",
+    "micromagneticdata @ git+https://github.com/ubermag/micromagneticdata@generalise-data-reading",
+    "micromagneticmodel>=0.64.0",
+    "ubermagtable @ git+https://github.com/ubermag/ubermagtable@restart-support",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "invoke",
+    "nbval",
+    "pre-commit",
+    "pytest-cov",
+    "twine",
+]
+
+[project.urls]
+homepage = "https://ubermag.github.io"
+documentation = "https://ubermag.github.io/documentation/mock_adapter"
+repository = "https://github.com/ubermag/mock_adapter"
+
+[project.entry-points."micromagneticdata.plugins.CalculatorDrive"]
+mumag2c = "mumag2c:MumagMatrixfree2Drive"
+[project.entry-points."micromagneticdata.plugins.read_table"]
+mumag2c = "mumag2c:read_table"
+
+
+[tool.coverage.run]
+omit = ["mock_adapter/tests/*"]
+
+[tool.ruff.lint]
+select = [
+    "B",   # flake8-bugbear
+    "E",   # pycodestyle
+    "F",   # Pyflakes
+    "I",   # isort
+    "SIM", # flake8-simplify
+    "UP",  # pyupgrade
+]
+ignore = [
+    # conflict with other rules
+    "D203",  # one-blank-line-before-class (conflicts with D204)
+    "D212",  # multi-line-summary-first-line (conflicts with D213)
+    # conflict with formatter
+    "D206",  # indent-with-spaces
+    "D300",  # triple-single-quotes
+    "E111",  # indentation-with-invalid-multiple
+    "E114",  # indentation-with-invalid-multiple-comment
+    "E117",  # over-indented
+    # conflict with Python 3.6 compatibility
+    "UP022", # replace-stdout-stderr
+]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["src/mumag2c"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = [
+    "B018",  # "Found useless expression. Either assign it to a variable or remove it."; false positives when using implicit __repr__ in the notebook
+    "E501",  # line too long
+    "F811",  # 'redefined-while-unused'; many false positives in notebooks because ipywidgets decorated functions are not recognised
+]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    "error",
+    "ignore:((.|\n)*)Sentinel is not a public part of the traitlets API((.|\n)*)",  # dependency of k3d
+]
+
+#[tool.setuptools.packages.find]
+#include = ["mock_adapter"]
+
+# to define additional information we use a custom table
+# see: https://www.python.org/dev/peps/pep-0518/#tool-table
+[tool.ubermag]
+doi = "10.5281/zenodo.3539479"
+copyright_holder = "Ubermag developers"
+contributors = [
+]
+about = """
+- a reference implementation/template for writing adapter packages in Ubermag
+
+- a mock_calculator that is use as calculator in the mock_adapter reference implementation
+
+"""

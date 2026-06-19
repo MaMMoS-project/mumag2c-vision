@@ -1,0 +1,17 @@
+[workspace]
+authors = ["Martin Lang <martin.lang@mpsd.mpg.de>"]
+channels = ["conda-forge"]
+name = "mumag2c-vision"
+platforms = ["linux-64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = "==3.11"
+jupyterlab = ">=4.6.0,<5"
+
+[pypi-dependencies]
+mumag2c = { path = ".", editable = true }
+pyvista = { version = "*", extras = ["jupyter"] }
+mammos-mumag = ">=0.11.0, <0.12"
