@@ -1,7 +1,11 @@
 import mammos_entity
+import micromagneticmodel as mm
 import micromagneticdata as mdata
 import ubermagtable as ut
 import pyvista as pv
+
+mm.System.m.expected_type = object
+
 
 class HysteresisDriver:
     def drive(self, system, Hmin, Hmax, n):
@@ -35,7 +39,7 @@ class MumagMatrixfree2Drive(mdata.Drive):
         snapshots = sorted(self._step_file_glob, key=lambda p: int(p.stem.split("_")[1]))
         m = pv.read(snapshots[idx - 1])
         m["mx"] = m["m"][:, 0]
-        m["mz"] = m["m"][:, 1]
+        m["my"] = m["m"][:, 1]
         m["mz"] = m["m"][:, 2]
         return m
 
